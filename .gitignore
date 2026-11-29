@@ -1,0 +1,7 @@
+/target/
+/compiler/target/
+node_modules/
+/dist/
+/.wrangler/
+/web/public/compiler.wasm
+/web/public/language-server.wasm

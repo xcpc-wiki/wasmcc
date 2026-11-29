@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --color-page: #eff1f5;
+  --color-surface: #e6e9ef;
+  --color-chrome: #dce0e8;
+  --color-border: #ccd0da;
+  --color-ink: #4c4f69;
+  --color-muted: #6c6f85;
+  --color-accent: #8839ef;
+  --color-success: #2f7620;
+  --color-error: #d20f39;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft Yahei', sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+
+:root {
+  color-scheme: light;
+  --ui-primary: var(--color-accent);
+  --ui-success: var(--color-success);
+  --ui-error: var(--color-error);
+  --ui-text-dimmed: var(--color-muted);
+  --ui-text-muted: var(--color-muted);
+  --ui-text-toned: #5c5f77;
+  --ui-text: var(--color-ink);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-text-inverted: #fff;
+  --ui-bg: var(--color-page);
+  --ui-bg-muted: var(--color-surface);
+  --ui-bg-elevated: var(--color-surface);
+  --ui-bg-accented: var(--color-border);
+  --ui-bg-inverted: var(--color-ink);
+  --ui-border: var(--color-border);
+  --ui-border-muted: var(--color-border);
+  --ui-border-accented: #bcc0cc;
+  --ui-border-inverted: var(--color-ink);
+}
+[hidden] { display: none !important; }
+:where(a, pre):not(.cm-editor *):focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
+@layer components {
+  .panel { @apply flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-page; }
+  .panel-heading { @apply flex min-h-8 shrink-0 items-center border-b border-border bg-surface px-3 text-xs leading-5; }
+  .panel-heading-row { @apply flex min-w-0 flex-1 items-baseline gap-2; }
+  .panel-heading h2 { @apply m-0 font-medium; }
+  .panel-heading button { @apply items-baseline py-0; font-size: inherit; line-height: inherit; }
+}
+
+.splitter-handle {
+  @apply shrink-0 border-border bg-surface outline-none data-[orientation=horizontal]:w-[5px] data-[orientation=horizontal]:border-x data-[orientation=vertical]:h-[5px] data-[orientation=vertical]:border-y;
+}
+.splitter-handle:is(:hover, :focus-visible, [data-state=drag]) {
+  background: color-mix(in srgb, var(--color-accent) 30%, var(--color-surface));
+}
+
+/* The Latte theme owns editor colors and selection. */
+.cm-editor { height: 100%; }
+
+/* Project-specific panels and Error Lens have no built-in CodeMirror UI. */
+.cm-editor .cm-reference-panel { max-height: min(240px, 35vh); display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); font: 12px/1.5 var(--font-sans); }
+.cm-reference-heading { display: flex; align-items: center; gap: 8px; flex: none; padding: 5px 8px; border-bottom: 1px solid var(--color-border); }
+.cm-reference-notice { min-width: 0; overflow-wrap: anywhere; }
+.cm-reference-count { margin-left: auto; white-space: nowrap; color: var(--color-muted); }
+.cm-reference-close { flex: none; border: 0; border-radius: 4px; background: transparent; color: var(--color-muted); font-size: 20px; line-height: 24px; width: 26px; padding: 0; }
+.cm-reference-close:hover { background: var(--color-border); color: var(--color-ink); }
+.cm-reference-message { padding: 8px; color: var(--color-muted); }
+.cm-reference-list { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 3px 0; outline-offset: -2px; }
+.cm-reference-list:focus-visible { outline: 2px solid var(--color-accent); }
+.cm-reference-row { display: flex; align-items: baseline; gap: 12px; padding: 4px 8px; cursor: pointer; font: 11px/1.6 var(--font-mono); }
+.cm-reference-row:hover { background: var(--color-border); }
+.cm-reference-row[aria-selected=true] { background: color-mix(in srgb, var(--color-accent) 13%, var(--color-surface)); }
+.cm-reference-location { flex: none; color: var(--color-muted); }
+.cm-reference-preview { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.cm-reference-preview strong { font-weight: 700; color: var(--color-accent); }
+.cm-editor .cm-line.cm-errorLine { background: color-mix(in srgb, var(--color-error) 8%, transparent); }
+.cm-editor .cm-errorLens { display: inline-block; max-width: 70ch; margin-left: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; color: var(--color-error); font: inherit; opacity: .9; user-select: none; }

@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM"],
+    "types": ["vite/client", "node"],
+    "strict": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": { "#build/ui/*": ["./node_modules/.nuxt-ui/ui/*"] },
+    "skipLibCheck": true
+  },
+  "include": ["web/**/*.ts", "web/**/*.vue", "scripts/**/*.ts", "tests/**/*.ts", "vite.config.ts"]
+}

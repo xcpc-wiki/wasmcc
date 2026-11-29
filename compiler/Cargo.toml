@@ -1,0 +1,25 @@
+[package]
+name = "wasm-cc"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+lsp = ["dep:serde_json"]
+
+[dependencies]
+serde_json = { version = "1", optional = true }
+
+[[bin]]
+name = "wasm-cc-lsp"
+path = "src/bin/wasm-cc-lsp.rs"
+required-features = ["lsp"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
